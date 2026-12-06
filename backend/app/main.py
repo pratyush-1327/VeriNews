@@ -28,15 +28,14 @@ async def scheduled_ingestion_job():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 1. Create tables if not created
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # 1. Seed default verified sources if database is migrated
+    try:
+        async with AsyncSessionLocal() as session:
+            await seed_default_sources(session)
+    except Exception as e:
+        logger.warning(f"Could not seed default sources on startup: {e}")
 
-    # 2. Seed default verified sources
-    async with AsyncSessionLocal() as session:
-        await seed_default_sources(session)
-
-    # 3. Start periodic background scheduler
+    # 2. Start periodic background scheduler
     scheduler.add_job(
         scheduled_ingestion_job,
         "interval",
@@ -49,7 +48,7 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    # 4. Graceful shutdown
+    # 3. Graceful shutdown
     scheduler.shutdown(wait=False)
     await engine.dispose()
 

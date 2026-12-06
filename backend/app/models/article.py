@@ -29,7 +29,11 @@ class Article(Base):
         DateTime(timezone=True), nullable=False, index=True
     )
     scope: Mapped[NewsScope] = mapped_column(
-        SQLEnum(NewsScope, name="news_scope_enum"),
+        SQLEnum(
+            NewsScope,
+            name="news_scope_enum",
+            values_callable=lambda x: [e.value for e in x],
+        ),
         nullable=False,
         index=True,
     )

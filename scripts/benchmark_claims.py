@@ -173,11 +173,22 @@ def run_benchmark():
                     timeout=45.0,
                 )
                 live_latency = (time.time() - t0) * 1000
-                total_live_latency += live_latency
+                if res1.status_code == 429:
+                    print("      ⏳ Rate limited (429), sleeping 35s...")
+                    time.sleep(35.0)
+                    t0 = time.time()
+                    res1 = client.post(
+                        f"{BASE_URL}/api/v1/verify",
+                        json={"text": claim},
+                        timeout=45.0,
+                    )
+                    live_latency = (time.time() - t0) * 1000
 
                 if res1.status_code != 200:
                     print(f"      ❌ HTTP {res1.status_code}: {res1.text[:80]}")
                     continue
+
+                total_live_latency += live_latency
 
                 d1 = res1.json()
                 verdict = d1["verdict"]
@@ -197,32 +208,33 @@ def run_benchmark():
                 d2 = res2.json() if res2.status_code == 200 else {}
                 cached2 = d2.get("cached", False)
 
-            if cached2:
-                cache_hits += 1
+                if cached2:
+                    cache_hits += 1
 
-            # Accuracy Check
-            is_accurate = verdict in expected_verdicts
-            if is_accurate:
-                passed_tests += 1
+                # Accuracy Check
+                is_accurate = verdict in expected_verdicts
+                if is_accurate:
+                    passed_tests += 1
 
-            status_icon = "✅" if is_accurate else "⚠️"
-            print(f"      {status_icon} Verdict: {verdict:<11} | Score: {truth_score:3.0f}% | Live: {live_latency:5.0f}ms | Cache: {cache_latency:4.1f}ms (Cached={cached2})")
+                status_icon = "✅" if is_accurate else "⚠️"
+                print(f"      {status_icon} Verdict: {verdict:<11} | Score: {truth_score:3.0f}% | Live: {live_latency:5.0f}ms | Cache: {cache_latency:4.1f}ms (Cached={cached2})")
 
-            results.append({
-                "num": i,
-                "category": category,
-                "claim": claim,
-                "verdict": verdict,
-                "expected": expected_verdicts,
-                "truth_score": truth_score,
-                "live_ms": live_latency,
-                "cache_ms": cache_latency,
-                "cached": cached2,
-                "accurate": is_accurate,
-                "card_url": card_url,
-            })
-        except Exception as e:
-            print(f"      ❌ Exception: {e}")
+                results.append({
+                    "num": i,
+                    "category": category,
+                    "claim": claim,
+                    "verdict": verdict,
+                    "expected": expected_verdicts,
+                    "truth_score": truth_score,
+                    "live_ms": live_latency,
+                    "cache_ms": cache_latency,
+                    "cached": cached2,
+                    "accurate": is_accurate,
+                    "card_url": card_url,
+                })
+                time.sleep(3.5)
+            except Exception as e:
+                print(f"      ❌ Exception: {e}")
 
     # Summary Statistics
     count = len(results)

@@ -22,7 +22,11 @@ class Source(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     rss_url: Mapped[str] = mapped_column(String(1024), nullable=False, unique=True)
     default_scope: Mapped[NewsScope] = mapped_column(
-        SQLEnum(NewsScope, name="news_scope_enum"),
+        SQLEnum(
+            NewsScope,
+            name="news_scope_enum",
+            values_callable=lambda x: [e.value for e in x],
+        ),
         nullable=False,
         default=NewsScope.NATIONAL,
     )

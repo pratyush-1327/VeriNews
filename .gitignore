@@ -35,3 +35,6 @@ backend/.env
 # OS
 .DS_Store
 Thumbs.db
+backend/static
+backend/static/debunks
+paper
