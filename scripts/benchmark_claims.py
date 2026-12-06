@@ -11,13 +11,30 @@ Tests the RAG verification engine across all 5 verdict classes:
 Measures live RAG pipeline latency, debunk card generation, and Redis cache hit speed (<10ms).
 """
 
+import argparse
 import os
 import time
-import httpx
 import json
 import sys
+from pathlib import Path
+
+try:
+    from benchmark_metrics import (
+        compute_verification_metrics,
+        enrich_report_payload,
+        print_metrics_summary,
+        recompute_report_file,
+    )
+except ImportError:
+    from scripts.benchmark_metrics import (
+        compute_verification_metrics,
+        enrich_report_payload,
+        print_metrics_summary,
+        recompute_report_file,
+    )
 
 BASE_URL = os.environ.get("BASE_URL", "http://localhost:8000")
+DEFAULT_REPORT_PATH = Path(__file__).resolve().parent / "benchmark_results.json"
 
 BENCHMARK_CLAIMS = [
     # --- 1. TRUE CLAIMS (Historical & verified facts) ---
@@ -132,7 +149,9 @@ BENCHMARK_CLAIMS = [
 ]
 
 
-def run_benchmark():
+def run_benchmark(abstention_penalty: float = 0.5):
+    import httpx
+
     print("=" * 80)
     print(" 📰 VeriNews Phase 6: 20-Claim End-to-End Verification Benchmark")
     print(f" Target Server: {BASE_URL}")
@@ -155,7 +174,6 @@ def run_benchmark():
         total_live_latency = 0.0
         total_cache_latency = 0.0
         cache_hits = 0
-        passed_tests = 0
 
         for i, item in enumerate(BENCHMARK_CLAIMS, 1):
             category = item["category"]
@@ -211,13 +229,13 @@ def run_benchmark():
                 if cached2:
                     cache_hits += 1
 
-                # Accuracy Check
+                # Accuracy Check (coarse harm-aligned + abstention tracking)
                 is_accurate = verdict in expected_verdicts
-                if is_accurate:
-                    passed_tests += 1
 
-                status_icon = "✅" if is_accurate else "⚠️"
-                print(f"      {status_icon} Verdict: {verdict:<11} | Score: {truth_score:3.0f}% | Live: {live_latency:5.0f}ms | Cache: {cache_latency:4.1f}ms (Cached={cached2})")
+                status_icon = "✅" if (is_accurate and verdict != "UNVERIFIED") else ("🟡" if is_accurate else "⚠️")
+                print(
+                    f"      {status_icon} Verdict: {verdict:<11} | Score: {truth_score:3.0f}% | Live: {live_latency:5.0f}ms | Cache: {cache_latency:4.1f}ms (Cached={cached2})"
+                )
 
                 results.append({
                     "num": i,
@@ -240,32 +258,55 @@ def run_benchmark():
     count = len(results)
     avg_live_ms = total_live_latency / count if count else 0
     avg_cache_ms = total_cache_latency / count if count else 0
-    accuracy_pct = (passed_tests / count * 100) if count else 0
 
-    print("=" * 80)
-    print(" 📊 VERIFICATION MATRIX SUMMARY REPORT")
-    print("=" * 80)
-    print(f" Total Benchmark Claims Tested: {count}/20")
-    print(f" Accurate Classifications:     {passed_tests}/{count} ({accuracy_pct:.1f}%)")
-    print(f" Redis Cache Hit Rate:         {cache_hits}/{count} ({(cache_hits/count*100) if count else 0:.1f}%)")
-    print(f" Average Live RAG Pipeline:     {avg_live_ms:.1f} ms")
-    print(f" Average Redis Cache Speed:     {avg_cache_ms:.2f} ms")
-    print("=" * 80)
+    report = enrich_report_payload(
+        {
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "total": count,
+            "avg_live_ms": avg_live_ms,
+            "avg_cache_ms": avg_cache_ms,
+            "results": results,
+        },
+        abstention_penalty=abstention_penalty,
+    )
+    metrics = compute_verification_metrics(results, abstention_penalty=abstention_penalty)
+    print_metrics_summary(
+        title="📊 VERIFICATION MATRIX SUMMARY REPORT (20-CLAIM)",
+        metrics=metrics,
+        avg_live_ms=avg_live_ms,
+        avg_cache_ms=avg_cache_ms,
+        cache_hits=cache_hits,
+    )
 
-    # Save benchmark report to JSON
-    report = {
-        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "total": count,
-        "passed": passed_tests,
-        "accuracy_pct": accuracy_pct,
-        "avg_live_ms": avg_live_ms,
-        "avg_cache_ms": avg_cache_ms,
-        "results": results,
-    }
-    with open("scripts/benchmark_results.json", "w") as f:
-        json.dump(report, f, indent=2)
-    print("📁 Detailed benchmark data saved to scripts/benchmark_results.json\n")
+    DEFAULT_REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"📁 Detailed benchmark data saved to {DEFAULT_REPORT_PATH}\n")
 
 
 if __name__ == "__main__":
-    run_benchmark()
+    parser = argparse.ArgumentParser(description="VeriNews 20-claim benchmark")
+    parser.add_argument(
+        "--from-json",
+        action="store_true",
+        help="Recompute UNVERIFIED-penalized metrics from existing benchmark_results.json without API calls",
+    )
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="Persist recomputed metrics back into benchmark_results.json when using --from-json",
+    )
+    parser.add_argument(
+        "--penalty",
+        type=float,
+        default=0.5,
+        help="Abstention penalty lambda in [0.0, 1.0] applied to UNVERIFIED fallbacks (default: 0.5)",
+    )
+    args = parser.parse_args()
+    if args.from_json:
+        recompute_report_file(
+            DEFAULT_REPORT_PATH,
+            title="📊 VERIFICATION MATRIX SUMMARY REPORT (SAVED RUN)",
+            abstention_penalty=args.penalty,
+            write=args.write,
+        )
+    else:
+        run_benchmark(abstention_penalty=args.penalty)
