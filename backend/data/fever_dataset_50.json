@@ -1,0 +1,534 @@
+{
+  "dataset": "FEVER v1.0 (shared_task_dev)",
+  "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+  "citation": "Thorne et al., NAACL-HLT 2018",
+  "sampling_seed": 42,
+  "total_claims": 50,
+  "distribution": {
+    "TRUE": 20,
+    "FAKE": 20,
+    "UNVERIFIED": 10
+  },
+  "claims": [
+    {
+      "num": 1,
+      "fever_id": 173037,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Barcelona has a population of 1.6 million."
+    },
+    {
+      "num": 2,
+      "fever_id": 185212,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Home for the Holidays stars a producer from the United States."
+    },
+    {
+      "num": 3,
+      "fever_id": 47005,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Luke Cage is a superhero who worked for hire and teamed up with additionally superheroes like Iron Fist and Jessica Jones."
+    },
+    {
+      "num": 4,
+      "fever_id": 22804,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Moscovium is atomic symbol Mc."
+    },
+    {
+      "num": 5,
+      "fever_id": 195376,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Graffiti was released by Jive Records in 2009."
+    },
+    {
+      "num": 6,
+      "fever_id": 85951,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "The CONCACAF Champions League is organized."
+    },
+    {
+      "num": 7,
+      "fever_id": 29591,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Hybrid Theory featured the track In the End."
+    },
+    {
+      "num": 8,
+      "fever_id": 112568,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Norman Jewison directed The Cincinnati Kid."
+    },
+    {
+      "num": 9,
+      "fever_id": 20807,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "James Brolin is from the United States."
+    },
+    {
+      "num": 10,
+      "fever_id": 53567,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "A Milli is a song by someone born in 1982."
+    },
+    {
+      "num": 11,
+      "fever_id": 112950,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Georgians arose from a kingdom."
+    },
+    {
+      "num": 12,
+      "fever_id": 149746,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "John S. McCain Jr. was raised in Washington, D.C."
+    },
+    {
+      "num": 13,
+      "fever_id": 103234,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Sherilyn Fenn starred in a film."
+    },
+    {
+      "num": 14,
+      "fever_id": 92900,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "The Indian Institute of Management Bangalore offers a business executive training program."
+    },
+    {
+      "num": 15,
+      "fever_id": 173056,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "The population of Barcelona is 1.6 million."
+    },
+    {
+      "num": 16,
+      "fever_id": 55066,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Dark matter is a theoretical kind of matter."
+    },
+    {
+      "num": 17,
+      "fever_id": 47061,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "The Saw franchise is a collection of horror films."
+    },
+    {
+      "num": 18,
+      "fever_id": 187104,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Eva Mendes is a businesswoman."
+    },
+    {
+      "num": 19,
+      "fever_id": 54604,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "Yale University has had many notable alumni."
+    },
+    {
+      "num": 20,
+      "fever_id": 147427,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "claim": "The Battle of France is known by another name."
+    },
+    {
+      "num": 21,
+      "fever_id": 71862,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "The Faroe Islands are still part of the Hereditary Kingdom of Norway."
+    },
+    {
+      "num": 22,
+      "fever_id": 201602,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "A thunderstorm produces nothing."
+    },
+    {
+      "num": 23,
+      "fever_id": 115989,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "The Beguiled's script was written by a Canadian."
+    },
+    {
+      "num": 24,
+      "fever_id": 171635,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Dave Gibbons is an English comic book artist for Marvel Comics."
+    },
+    {
+      "num": 25,
+      "fever_id": 224573,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Vampire Academy grossed zero worldwide."
+    },
+    {
+      "num": 26,
+      "fever_id": 39609,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Bethany Hamilton wasn't a victim of a shark attack."
+    },
+    {
+      "num": 27,
+      "fever_id": 123248,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Matt Bomer is only a director."
+    },
+    {
+      "num": 28,
+      "fever_id": 20202,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Watertown, Massachusetts is in the least populous state in New England."
+    },
+    {
+      "num": 29,
+      "fever_id": 12454,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Tangled is a silent film."
+    },
+    {
+      "num": 30,
+      "fever_id": 12016,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Floyd Mayweather Jr. is incapable of boxing."
+    },
+    {
+      "num": 31,
+      "fever_id": 192198,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Sacre-Coeur, Paris is a two-part statue."
+    },
+    {
+      "num": 32,
+      "fever_id": 115181,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Alexandra Daddario is Canadian."
+    },
+    {
+      "num": 33,
+      "fever_id": 92471,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Sands Hotel and Casino started as a casino."
+    },
+    {
+      "num": 34,
+      "fever_id": 55713,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Ned Stark was named for a Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series."
+    },
+    {
+      "num": 35,
+      "fever_id": 218462,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "The Hanford Site is incapable of hosting the LIGO Hanford Observatory."
+    },
+    {
+      "num": 36,
+      "fever_id": 217212,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "A monk only avoids practicing religious asceticism."
+    },
+    {
+      "num": 37,
+      "fever_id": 172312,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Scream 2 was directed exclusively by Barack Obama."
+    },
+    {
+      "num": 38,
+      "fever_id": 155551,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Michigan is the largest state."
+    },
+    {
+      "num": 39,
+      "fever_id": 160542,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Mamata Banerjee was married on January 5th, 1955."
+    },
+    {
+      "num": 40,
+      "fever_id": 62247,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "claim": "Sherilyn Fenn wrote a scathing review about Rude Awakening."
+    },
+    {
+      "num": 41,
+      "fever_id": 102608,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Touchscreens are used in Microsoft game consoles."
+    },
+    {
+      "num": 42,
+      "fever_id": 44553,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Murda Beatz is north Canadian."
+    },
+    {
+      "num": 43,
+      "fever_id": 70049,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Croatia is harmful to tourists."
+    },
+    {
+      "num": 44,
+      "fever_id": 126186,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Rhythm Nation was the highest grossing cover by Crystal Kay."
+    },
+    {
+      "num": 45,
+      "fever_id": 49543,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Melilla shares a coffee with Morocco."
+    },
+    {
+      "num": 46,
+      "fever_id": 68307,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Daggering is nonconformist."
+    },
+    {
+      "num": 47,
+      "fever_id": 72970,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "The dress inspired fresh insights into human hearing."
+    },
+    {
+      "num": 48,
+      "fever_id": 181984,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Forceps are used for drawing."
+    },
+    {
+      "num": 49,
+      "fever_id": 186606,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Asylum Records is a Christian record label founded in 1971."
+    },
+    {
+      "num": 50,
+      "fever_id": 196981,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "claim": "Diwali spiritually signifies the victory of knowledge over ignorance."
+    }
+  ]
+}
