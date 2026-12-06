@@ -1,0 +1,988 @@
+{
+  "timestamp": "2026-12-06T12:05:09Z",
+  "dataset": "FEVER v1.0 (shared_task_dev)",
+  "total": 50,
+  "passed": 38,
+  "accuracy_pct": 76.0,
+  "macro_f1_pct": 61.41352737097419,
+  "abstention_penalty": 0.5,
+  "penalized_score": 37.5,
+  "penalized_utility_pct": 75.0,
+  "decisive_passed": 37,
+  "decisive_coverage_pct": 74.0,
+  "avg_live_ms": 9057.345805168152,
+  "avg_cache_ms": 3.437647819519043,
+  "per_category": {
+    "TRUE": {
+      "count": 20,
+      "raw_passed": 20,
+      "penalized_score": 20.0,
+      "mean_truth_score": 99.0,
+      "precision_pct": 74.07407407407408,
+      "recall_pct": 100.0,
+      "f1_pct": 85.1063829787234,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "FAKE": {
+      "count": 20,
+      "raw_passed": 17,
+      "penalized_score": 17.0,
+      "mean_truth_score": 18.25,
+      "precision_pct": 77.27272727272727,
+      "recall_pct": 85.0,
+      "f1_pct": 80.95238095238095,
+      "raw_pct": 85.0,
+      "penalized_pct": 85.0
+    },
+    "MISLEADING": {
+      "count": 0,
+      "raw_passed": 0,
+      "penalized_score": 0.0,
+      "mean_truth_score": 0.0,
+      "raw_pct": 0.0,
+      "penalized_pct": 0.0
+    },
+    "SATIRE": {
+      "count": 0,
+      "raw_passed": 0,
+      "penalized_score": 0.0,
+      "mean_truth_score": 0.0,
+      "raw_pct": 0.0,
+      "penalized_pct": 0.0
+    },
+    "UNVERIFIED": {
+      "count": 10,
+      "raw_passed": 1,
+      "penalized_score": 0.5,
+      "mean_truth_score": 60.0,
+      "precision_pct": 100.0,
+      "recall_pct": 10.0,
+      "f1_pct": 18.181818181818183,
+      "raw_pct": 10.0,
+      "penalized_pct": 5.0
+    }
+  },
+  "results": [
+    {
+      "num": 1,
+      "fever_id": 173037,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Barcelona has a population of 1.6 million.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 44019.93131637573,
+      "cache_ms": 3.4742355346679688,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/301f75adc445b790c1258a79152c9049429b58a067c94dd8c192af0e635567ec.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 2,
+      "fever_id": 185212,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Home for the Holidays stars a producer from the United States.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 16531.877517700195,
+      "cache_ms": 2.8672218322753906,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/55c1d5d83ee2c1a2aaac887517e489217c19b71929ee5b55830ebd1f2f235591.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 3,
+      "fever_id": 47005,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Luke Cage is a superhero who worked for hire and teamed up with additionally superheroes like Iron Fist and Jessica Jones.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 7951.35235786438,
+      "cache_ms": 4.606008529663086,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/4da521f14a0e6e519793b50c461e7852975bce15114b721645cf26fe33ee61fc.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 4,
+      "fever_id": 22804,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Moscovium is atomic symbol Mc.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6503.317832946777,
+      "cache_ms": 3.887176513671875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/3fd7545283278233f5ffc64d47542c33495afd3eb61a4d1a028056ac5d7a721c.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 5,
+      "fever_id": 195376,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Graffiti was released by Jive Records in 2009.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6558.145523071289,
+      "cache_ms": 2.758502960205078,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/16611ab8ce0e56b2c9347ba0a078f4829dce01a70b37ef4fcf5263e07e0b633c.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 6,
+      "fever_id": 85951,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "The CONCACAF Champions League is organized.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6382.463216781616,
+      "cache_ms": 3.9739608764648438,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7681ee805f47d7075d466a855703a9ecd5054b09d1b4861ef7708c13571d1c11.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 7,
+      "fever_id": 29591,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Hybrid Theory featured the track In the End.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6119.601011276245,
+      "cache_ms": 3.882169723510742,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/58c1adfe9648637b08d9c7aa0ad5b1103af341467adc7740dbb5f5cf7a9e54c4.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 8,
+      "fever_id": 112568,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Norman Jewison directed The Cincinnati Kid.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6675.779104232788,
+      "cache_ms": 2.58636474609375,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/60117fac3b331f028dd43a88849697a0834bc669ad614ef910bb09a81ef5ac89.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 9,
+      "fever_id": 20807,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "James Brolin is from the United States.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 5759.466886520386,
+      "cache_ms": 3.906726837158203,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/cdbc6e65f9360397fc1ea4ad53378fe44d2a4b5bde1b64bd928375a55d55cb19.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 10,
+      "fever_id": 53567,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "A Milli is a song by someone born in 1982.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 8317.235469818115,
+      "cache_ms": 4.293918609619141,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/80a55ab4de281f466d6e62d9b9272b51060c38a6288204fc5464c77ac257b17b.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 11,
+      "fever_id": 112950,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Georgians arose from a kingdom.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 7079.825401306152,
+      "cache_ms": 3.5414695739746094,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/a4f98b0a8b3a91a43cb293a71e76eed71e86b42109dd38b1bf8cad0452fc19d8.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 12,
+      "fever_id": 149746,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "John S. McCain Jr. was raised in Washington, D.C.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6322.465419769287,
+      "cache_ms": 3.3676624298095703,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/8cc751ebcc265a0aa9c8d54db49ca0735306ab4bd24e1a9b4e998a30c3fabce1.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 13,
+      "fever_id": 103234,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Sherilyn Fenn starred in a film.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 7907.867670059204,
+      "cache_ms": 3.3445358276367188,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/def92508442f9421edeb08a5abd477c27dace185bcea40cff6609e1be85508b5.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 14,
+      "fever_id": 92900,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "The Indian Institute of Management Bangalore offers a business executive training program.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 13725.918769836426,
+      "cache_ms": 2.8731822967529297,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/11753ff2ee6a893cbfb292cad81455a29b9f25dcd61b55874b2172cad01c718a.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 15,
+      "fever_id": 173056,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "The population of Barcelona is 1.6 million.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 27324.474334716797,
+      "cache_ms": 3.326892852783203,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/1f9f8687bc46d791d1fcbdcdd39f25c70be08bb9e83cd6be7b871879c7c60143.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 16,
+      "fever_id": 55066,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Dark matter is a theoretical kind of matter.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 19935.874700546265,
+      "cache_ms": 2.5277137756347656,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/57092955fc00233ac9ddd2aa44fb39f8ba9700c668109faa80459f3890bdf88e.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 17,
+      "fever_id": 47061,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "The Saw franchise is a collection of horror films.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 9017.507553100586,
+      "cache_ms": 2.545595169067383,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/d21618829a7de8f85f99b1b6279b90ad88b3425bf9bf9df1df121b331a4c6b1f.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 18,
+      "fever_id": 187104,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Eva Mendes is a businesswoman.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 6041.093826293945,
+      "cache_ms": 3.4637451171875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/dc8581d432311a07b891108847ab45720902b1fda093d76b64a4c174609b4d2c.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 19,
+      "fever_id": 54604,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "Yale University has had many notable alumni.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 5062.832832336426,
+      "cache_ms": 2.530813217163086,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/59a1149af49fe67b9aeed71c6abc891f099bda22cfbf2b18b167dd1d583ef550.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 20,
+      "fever_id": 147427,
+      "fever_label": "SUPPORTS",
+      "category": "TRUE",
+      "claim": "The Battle of France is known by another name.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 5376.37734413147,
+      "cache_ms": 3.587961196899414,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/ce7235fd81231c1e09aa0a8c92b9df8c0c56238cf44d079f2485ec08c559fa7a.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 21,
+      "fever_id": 71862,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "The Faroe Islands are still part of the Hereditary Kingdom of Norway.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4751.34015083313,
+      "cache_ms": 4.1637420654296875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/5a615a1414660cb8ef7b89956f9b215183ce5d7081df6cc1739862f61e6c1389.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 22,
+      "fever_id": 201602,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "A thunderstorm produces nothing.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4912.804365158081,
+      "cache_ms": 3.568887710571289,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/d6aa97b08d5d57210abf0337ef65b5188a1a38b8f7994d253f8083dd1c3805fe.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 23,
+      "fever_id": 115989,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "The Beguiled's script was written by a Canadian.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 5587.062835693359,
+      "cache_ms": 3.774404525756836,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/ffcfc0db684e941168c032519b2cc3b7b5162abebe3851b2a02258eb53485ecc.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 24,
+      "fever_id": 171635,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Dave Gibbons is an English comic book artist for Marvel Comics.",
+      "verdict": "TRUE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 5012.501955032349,
+      "cache_ms": 3.7746429443359375,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/da0fed2954e75a1e16d2c9447a75c43ace80f131fc45a75fba28d12b396baea0.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 25,
+      "fever_id": 224573,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Vampire Academy grossed zero worldwide.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4445.886611938477,
+      "cache_ms": 2.4886131286621094,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/8238f91cd7b1085f8e824b60f1f63afef84b33096cddc347be40b28240a0fdee.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 26,
+      "fever_id": 39609,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Bethany Hamilton wasn't a victim of a shark attack.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4728.492498397827,
+      "cache_ms": 3.6232471466064453,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/a02e132f46616f9ce1caf8fe541874d25299d08466daee23461e3a17457d4a3d.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 27,
+      "fever_id": 123248,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Matt Bomer is only a director.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 5752.721786499023,
+      "cache_ms": 2.5565624237060547,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/cb141bf3cca958fa7b7cf8b1ef6fc131eb3bea4931b389771b23f74024b4ce5d.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 28,
+      "fever_id": 20202,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Watertown, Massachusetts is in the least populous state in New England.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4539.8266315460205,
+      "cache_ms": 3.7229061126708984,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/5f8b1668d4cb25beef046678db280cfc8c044ed8a939d46e9299d0754fda9224.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 29,
+      "fever_id": 12454,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Tangled is a silent film.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 12709.043741226196,
+      "cache_ms": 4.2858123779296875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7f33384ef48d501027d69230405a5255a5e89395d64472f3cf079d10b92119de.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 30,
+      "fever_id": 12016,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Floyd Mayweather Jr. is incapable of boxing.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 13481.504678726196,
+      "cache_ms": 2.840757369995117,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/0b5e8400e2f9f2789311764be3c276296f31e75f09af670d8172c78777b1ca5d.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 31,
+      "fever_id": 192198,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Sacre-Coeur, Paris is a two-part statue.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 15556.821584701538,
+      "cache_ms": 2.9134750366210938,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/f87efc22f9e61a5eaaa756f50a16e6e9cd86b7dc92dba355786d6f61296eee80.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 32,
+      "fever_id": 115181,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Alexandra Daddario is Canadian.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 8594.864845275879,
+      "cache_ms": 2.8302669525146484,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/0df1a9ac2aae8dd49d70413153fe42b11d2692fc42572f5fa6ba526877481508.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 33,
+      "fever_id": 92471,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Sands Hotel and Casino started as a casino.",
+      "verdict": "TRUE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 14595.07131576538,
+      "cache_ms": 3.3745765686035156,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/22c63be395a0d1b933c202d7e7836a666f57d2e8fcab466644f7dac80ffd5ccd.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 34,
+      "fever_id": 55713,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Ned Stark was named for a Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series.",
+      "verdict": "TRUE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 95.0,
+      "live_ms": 6907.612323760986,
+      "cache_ms": 2.4154186248779297,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/5623049849d11a5a0c96a03cf398e59fd3b574d94fd46c0966960fc10fcc1f60.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 35,
+      "fever_id": 218462,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "The Hanford Site is incapable of hosting the LIGO Hanford Observatory.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4972.429037094116,
+      "cache_ms": 3.7364959716796875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/927ad90b39c9d896d052e94bdd0343c3643d92188569b2bb961ae6d4dc56c765.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 36,
+      "fever_id": 217212,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "A monk only avoids practicing religious asceticism.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 5068.753957748413,
+      "cache_ms": 2.760171890258789,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/19e5b87abb2b3131727baf88b9fa5f4e743c44eedeb1ebc7992e45615784f531.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 37,
+      "fever_id": 172312,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Scream 2 was directed exclusively by Barack Obama.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 6499.035358428955,
+      "cache_ms": 3.4914016723632812,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/cfa16f3987ab101fa8c77eb28f17a48be3f0649aff61d264d07682355c3360a6.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 38,
+      "fever_id": 155551,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Michigan is the largest state.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 4822.49641418457,
+      "cache_ms": 3.6323070526123047,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/032e8dedeedae857f10ef5e153dfebd0eff2b7f41315dafd05734db6f485c4b4.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 39,
+      "fever_id": 160542,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Mamata Banerjee was married on January 5th, 1955.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 5534.229278564453,
+      "cache_ms": 3.4368038177490234,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/5a2da0847c748c66b627ccfbfc5fdd8775987fe315eead8e723f2c236f486de7.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 40,
+      "fever_id": 62247,
+      "fever_label": "REFUTES",
+      "category": "FAKE",
+      "claim": "Sherilyn Fenn wrote a scathing review about Rude Awakening.",
+      "verdict": "MISLEADING",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 45.0,
+      "live_ms": 4597.571849822998,
+      "cache_ms": 2.8798580169677734,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7a7b4b778b537c114dfad335e04596e5db003a62218a3b6da8f72e0c0a2b95ca.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 41,
+      "fever_id": 102608,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Touchscreens are used in Microsoft game consoles.",
+      "verdict": "MISLEADING",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 45.0,
+      "live_ms": 5565.043210983276,
+      "cache_ms": 3.3380985260009766,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/f66021a31386cabf9189278d32b235132aea092b74172f3e17d8233b691c8859.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 42,
+      "fever_id": 44553,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Murda Beatz is north Canadian.",
+      "verdict": "TRUE",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 5329.7364711761475,
+      "cache_ms": 3.557920455932617,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/81b465a8e4c899fbc79a76989314e40185ba47f98bc74e08bc9dac3fd877b7f7.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 43,
+      "fever_id": 70049,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Croatia is harmful to tourists.",
+      "verdict": "FAKE",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 5.0,
+      "live_ms": 6024.858713150024,
+      "cache_ms": 7.117748260498047,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/d18707d10e2d932c2a4bb243ad724b51a6c7385507dc72a1f8dfbe6a636b7771.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 44,
+      "fever_id": 126186,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Rhythm Nation was the highest grossing cover by Crystal Kay.",
+      "verdict": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 50.0,
+      "live_ms": 4702.5580406188965,
+      "cache_ms": 2.758026123046875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/6a5721ce54b6737aaf6850289daf179a6f027944e595c056f337587901bd319b.png",
+      "penalized_credit": 0.5
+    },
+    {
+      "num": 45,
+      "fever_id": 49543,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Melilla shares a coffee with Morocco.",
+      "verdict": "TRUE",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 90.0,
+      "live_ms": 9819.138526916504,
+      "cache_ms": 4.483699798583984,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/63ccd5d15cb26a2c5ddce170606c526f3d10f48158e41d592f1b7bf28e380f7b.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 46,
+      "fever_id": 68307,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Daggering is nonconformist.",
+      "verdict": "TRUE",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 85.0,
+      "live_ms": 8304.959058761597,
+      "cache_ms": 4.272937774658203,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/58abc7137ed0e9d5dabdf2d274d8a3053e92e6f9749c6937db010fc30f81143d.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 47,
+      "fever_id": 72970,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "The dress inspired fresh insights into human hearing.",
+      "verdict": "MISLEADING",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 35.0,
+      "live_ms": 18751.47795677185,
+      "cache_ms": 3.3409595489501953,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/be62d797c6a80c00c25828e92fb246b3bb093cd0feff764f29c2d88cc7e06e2e.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 48,
+      "fever_id": 181984,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Forceps are used for drawing.",
+      "verdict": "MISLEADING",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 50.0,
+      "live_ms": 13209.40375328064,
+      "cache_ms": 3.396749496459961,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/03be51633788f098a1117a79f6a9bb1d126ee8a6cfc5abc3187fcb8100b8fcb2.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 49,
+      "fever_id": 186606,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Asylum Records is a Christian record label founded in 1971.",
+      "verdict": "MISLEADING",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 40.0,
+      "live_ms": 5366.448402404785,
+      "cache_ms": 3.054380416870117,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/4c7e2cdc5709d6115f63ba265c585ae6d4c595455e9caf51f2243130f343e4d6.png",
+      "penalized_credit": 0.0
+    },
+    {
+      "num": 50,
+      "fever_id": 196981,
+      "fever_label": "NOT ENOUGH INFO",
+      "category": "UNVERIFIED",
+      "claim": "Diwali spiritually signifies the victory of knowledge over ignorance.",
+      "verdict": "TRUE",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 10110.18681526184,
+      "cache_ms": 2.9456615447998047,
+      "cached": true,
+      "accurate": false,
+      "card_url": "/static/debunks/f7881f5884f7f230633d946fc29a03d2a09c789f5ec0811b10ec63467ba4d5b2.png",
+      "penalized_credit": 0.0
+    }
+  ]
+}

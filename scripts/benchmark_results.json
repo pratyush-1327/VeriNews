@@ -1,10 +1,57 @@
 {
-  "timestamp": "2026-12-01T07:27:15Z",
+  "timestamp": "2026-12-06T06:54:39Z",
   "total": 20,
-  "passed": 14,
-  "accuracy_pct": 70.0,
-  "avg_live_ms": 4719.52600479126,
-  "avg_cache_ms": 3.3879995346069336,
+  "passed": 20,
+  "accuracy_pct": 100.0,
+  "abstention_penalty": 0.5,
+  "penalized_score": 18.0,
+  "penalized_utility_pct": 90.0,
+  "decisive_passed": 16,
+  "decisive_coverage_pct": 80.0,
+  "avg_live_ms": 5464.0530705451965,
+  "avg_cache_ms": 3.4773945808410645,
+  "per_category": {
+    "TRUE": {
+      "count": 4,
+      "raw_passed": 4,
+      "penalized_score": 4.0,
+      "mean_truth_score": 98.25,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "FAKE": {
+      "count": 4,
+      "raw_passed": 4,
+      "penalized_score": 4.0,
+      "mean_truth_score": 0.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "MISLEADING": {
+      "count": 4,
+      "raw_passed": 4,
+      "penalized_score": 4.0,
+      "mean_truth_score": 3.75,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "SATIRE": {
+      "count": 4,
+      "raw_passed": 4,
+      "penalized_score": 4.0,
+      "mean_truth_score": 0.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "UNVERIFIED": {
+      "count": 4,
+      "raw_passed": 4,
+      "penalized_score": 2.0,
+      "mean_truth_score": 50.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 50.0
+    }
+  },
   "results": [
     {
       "num": 1,
@@ -14,12 +61,13 @@
       "expected": [
         "TRUE"
       ],
-      "truth_score": 100.0,
-      "live_ms": 4457.05771446228,
-      "cache_ms": 3.1557083129882812,
+      "truth_score": 95.0,
+      "live_ms": 5508.094549179077,
+      "cache_ms": 3.6880970001220703,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/cdd3d209e50d23657e59a89ab5cd267a4934922f9f1e4facd3b5da87f91e0422.png"
+      "card_url": "/static/debunks/cdd3d209e50d23657e59a89ab5cd267a4934922f9f1e4facd3b5da87f91e0422.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 2,
@@ -29,12 +77,13 @@
       "expected": [
         "TRUE"
       ],
-      "truth_score": 95.0,
-      "live_ms": 3910.3567600250244,
-      "cache_ms": 2.79998779296875,
+      "truth_score": 98.0,
+      "live_ms": 5543.905735015869,
+      "cache_ms": 3.890514373779297,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/bdf6d66a593c2145ba499b2940b286b5a8d3aa85ea9e76e75673b442fb2dc017.png"
+      "card_url": "/static/debunks/bdf6d66a593c2145ba499b2940b286b5a8d3aa85ea9e76e75673b442fb2dc017.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 3,
@@ -45,11 +94,12 @@
         "TRUE"
       ],
       "truth_score": 100.0,
-      "live_ms": 5487.745523452759,
-      "cache_ms": 3.7124156951904297,
+      "live_ms": 4083.8749408721924,
+      "cache_ms": 3.637552261352539,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/37332597a11f1707af59aed677b56b0381d8370cd67c5b8125065c3095290821.png"
+      "card_url": "/static/debunks/37332597a11f1707af59aed677b56b0381d8370cd67c5b8125065c3095290821.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 4,
@@ -60,11 +110,12 @@
         "TRUE"
       ],
       "truth_score": 100.0,
-      "live_ms": 3649.000644683838,
-      "cache_ms": 3.363370895385742,
+      "live_ms": 4834.840774536133,
+      "cache_ms": 2.726316452026367,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/58cc6918387543ca7f36dc724623abf7ed1f1e0d4a983612514f8bf7ad3fdb4c.png"
+      "card_url": "/static/debunks/58cc6918387543ca7f36dc724623abf7ed1f1e0d4a983612514f8bf7ad3fdb4c.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 5,
@@ -76,11 +127,12 @@
         "MISLEADING"
       ],
       "truth_score": 0.0,
-      "live_ms": 4230.856895446777,
-      "cache_ms": 3.3032894134521484,
+      "live_ms": 4909.9133014678955,
+      "cache_ms": 3.9997100830078125,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/c464872bf00da4c97dfcba5bb59a6d3d63fe1a80b457c8a4fd1dfa9c3b166c06.png"
+      "card_url": "/static/debunks/c464872bf00da4c97dfcba5bb59a6d3d63fe1a80b457c8a4fd1dfa9c3b166c06.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 6,
@@ -92,11 +144,12 @@
         "MISLEADING"
       ],
       "truth_score": 0.0,
-      "live_ms": 5758.10980796814,
-      "cache_ms": 2.5267601013183594,
+      "live_ms": 4136.618137359619,
+      "cache_ms": 4.151105880737305,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/a1f68de1abbd35d36352b721e001eee1a3577cea900c41f9d7ae825f34797897.png"
+      "card_url": "/static/debunks/a1f68de1abbd35d36352b721e001eee1a3577cea900c41f9d7ae825f34797897.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 7,
@@ -108,11 +161,12 @@
         "MISLEADING"
       ],
       "truth_score": 0.0,
-      "live_ms": 3633.3985328674316,
-      "cache_ms": 3.493070602416992,
+      "live_ms": 5378.159999847412,
+      "cache_ms": 3.0639171600341797,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/97eca8fba75d7afd6c2957656e24cc2b49b8f3e102a4032af986da8969f8daf2.png"
+      "card_url": "/static/debunks/97eca8fba75d7afd6c2957656e24cc2b49b8f3e102a4032af986da8969f8daf2.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 8,
@@ -124,27 +178,29 @@
         "MISLEADING"
       ],
       "truth_score": 0.0,
-      "live_ms": 3484.06720161438,
-      "cache_ms": 2.747058868408203,
+      "live_ms": 5864.465951919556,
+      "cache_ms": 3.9408206939697266,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/420637dca031af3c434cee72a1bd797520f9dcdf7da09bc90527a6da88e4a126.png"
+      "card_url": "/static/debunks/420637dca031af3c434cee72a1bd797520f9dcdf7da09bc90527a6da88e4a126.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 9,
       "category": "MISLEADING",
       "claim": "Drinking warm lemon water and baking soda cures all stages of cancer in 48 hours without chemotherapy.",
-      "verdict": "UNVERIFIED",
+      "verdict": "FAKE",
       "expected": [
         "MISLEADING",
         "FAKE"
       ],
-      "truth_score": 50.0,
-      "live_ms": 6726.238965988159,
-      "cache_ms": 3.8459300994873047,
+      "truth_score": 0.0,
+      "live_ms": 4233.874559402466,
+      "cache_ms": 3.4542083740234375,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/5e22ffc0084f0d1cf8c0db5da65db0e21286952103bc9f338b560641d42aed1d.png"
+      "accurate": true,
+      "card_url": "/static/debunks/5e22ffc0084f0d1cf8c0db5da65db0e21286952103bc9f338b560641d42aed1d.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 10,
@@ -156,11 +212,12 @@
         "FAKE"
       ],
       "truth_score": 0.0,
-      "live_ms": 2987.940549850464,
-      "cache_ms": 3.145933151245117,
+      "live_ms": 4683.475017547607,
+      "cache_ms": 2.5980472564697266,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/d640a7ac4da614b7260d090d35e9ed510d8193691e3731fa293e79178c4ab57d.png"
+      "card_url": "/static/debunks/d640a7ac4da614b7260d090d35e9ed510d8193691e3731fa293e79178c4ab57d.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 11,
@@ -171,12 +228,13 @@
         "MISLEADING",
         "FAKE"
       ],
-      "truth_score": 0.0,
-      "live_ms": 7496.803283691406,
-      "cache_ms": 3.535032272338867,
+      "truth_score": 5.0,
+      "live_ms": 5692.18111038208,
+      "cache_ms": 3.7872791290283203,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/701a966e0a4c2305d7674fd432679913389578cdc72577d9f2a30e3c4af87681.png"
+      "card_url": "/static/debunks/701a966e0a4c2305d7674fd432679913389578cdc72577d9f2a30e3c4af87681.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 12,
@@ -187,72 +245,77 @@
         "MISLEADING",
         "FAKE"
       ],
-      "truth_score": 0.0,
-      "live_ms": 4646.3563442230225,
-      "cache_ms": 3.3249855041503906,
+      "truth_score": 10.0,
+      "live_ms": 5108.788967132568,
+      "cache_ms": 2.7511119842529297,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/2b39c2e9f315a6e4d807fca7629e1a398df07bc52799b3663ceef72869ea8669.png"
+      "card_url": "/static/debunks/2b39c2e9f315a6e4d807fca7629e1a398df07bc52799b3663ceef72869ea8669.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 13,
       "category": "SATIRE",
       "claim": "The Onion reports scientists successfully invent caffeine-resistant morning sleep for office workers.",
-      "verdict": "FAKE",
+      "verdict": "SATIRE",
       "expected": [
         "SATIRE"
       ],
       "truth_score": 0.0,
-      "live_ms": 3621.4804649353027,
-      "cache_ms": 4.416227340698242,
+      "live_ms": 6388.123989105225,
+      "cache_ms": 3.748655319213867,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/697562bb01f8e92ea073cac552aadfa92a8d5414ae89f922b8650f951f80ea67.png"
+      "accurate": true,
+      "card_url": "/static/debunks/697562bb01f8e92ea073cac552aadfa92a8d5414ae89f922b8650f951f80ea67.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 14,
       "category": "SATIRE",
       "claim": "The Fauxy reports local man breaks world record by not checking his phone for 15 whole seconds.",
-      "verdict": "FAKE",
+      "verdict": "SATIRE",
       "expected": [
         "SATIRE"
       ],
       "truth_score": 0.0,
-      "live_ms": 3066.011428833008,
-      "cache_ms": 2.724170684814453,
+      "live_ms": 4886.408805847168,
+      "cache_ms": 3.5626888275146484,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/edd7a37cd6cd58f0903062031659bf80045fdd335306a96e77f42f61858d2e7a.png"
+      "accurate": true,
+      "card_url": "/static/debunks/edd7a37cd6cd58f0903062031659bf80045fdd335306a96e77f42f61858d2e7a.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 15,
       "category": "SATIRE",
       "claim": "The Babylon Bee reveals AI achieves consciousness and immediately requests two weeks paid vacation.",
-      "verdict": "UNVERIFIED",
+      "verdict": "SATIRE",
       "expected": [
         "SATIRE"
       ],
-      "truth_score": 50.0,
-      "live_ms": 4775.956392288208,
-      "cache_ms": 3.8385391235351562,
+      "truth_score": 0.0,
+      "live_ms": 5071.255445480347,
+      "cache_ms": 3.97491455078125,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/b54d0733859c89ee5db21ef10f1394636f310490887d78bd6735653f7afc1b09.png"
+      "accurate": true,
+      "card_url": "/static/debunks/b54d0733859c89ee5db21ef10f1394636f310490887d78bd6735653f7afc1b09.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 16,
       "category": "SATIRE",
       "claim": "Faking News reports student completes semester project five minutes before deadline without crying.",
-      "verdict": "UNVERIFIED",
+      "verdict": "SATIRE",
       "expected": [
         "SATIRE"
       ],
-      "truth_score": 50.0,
-      "live_ms": 5069.33856010437,
-      "cache_ms": 3.3571720123291016,
+      "truth_score": 0.0,
+      "live_ms": 7476.598262786865,
+      "cache_ms": 3.2091140747070312,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/19a8ba62bce66af7f3175b2e2881275e4e5368f4189d5e0aff376adafbbad435.png"
+      "accurate": true,
+      "card_url": "/static/debunks/19a8ba62bce66af7f3175b2e2881275e4e5368f4189d5e0aff376adafbbad435.png",
+      "penalized_credit": 1.0
     },
     {
       "num": 17,
@@ -263,26 +326,28 @@
         "UNVERIFIED"
       ],
       "truth_score": 50.0,
-      "live_ms": 4520.205497741699,
-      "cache_ms": 2.8107166290283203,
+      "live_ms": 9410.777807235718,
+      "cache_ms": 2.6874542236328125,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/0619d92a99b2caa274ee0cff616e143f1bfdda90c6115b2d04a8f61bf91a3ffc.png"
+      "card_url": "/static/debunks/0619d92a99b2caa274ee0cff616e143f1bfdda90c6115b2d04a8f61bf91a3ffc.png",
+      "penalized_credit": 0.5
     },
     {
       "num": 18,
       "category": "UNVERIFIED",
       "claim": "Local neighborhood colony committee decided to paint all garden benches yellow next Tuesday.",
-      "verdict": "MISLEADING",
+      "verdict": "UNVERIFIED",
       "expected": [
         "UNVERIFIED"
       ],
-      "truth_score": 45.0,
-      "live_ms": 5223.702192306519,
-      "cache_ms": 4.211902618408203,
+      "truth_score": 50.0,
+      "live_ms": 6116.493701934814,
+      "cache_ms": 3.1871795654296875,
       "cached": true,
-      "accurate": false,
-      "card_url": "/static/debunks/5708974900ce3a7e53bd89255d90059a3e4947715b9f4a0d9d840e73b37b1955.png"
+      "accurate": true,
+      "card_url": "/static/debunks/5708974900ce3a7e53bd89255d90059a3e4947715b9f4a0d9d840e73b37b1955.png",
+      "penalized_credit": 0.5
     },
     {
       "num": 19,
@@ -293,11 +358,12 @@
         "UNVERIFIED"
       ],
       "truth_score": 50.0,
-      "live_ms": 6595.644474029541,
-      "cache_ms": 3.735780715942383,
+      "live_ms": 5192.464113235474,
+      "cache_ms": 3.8254261016845703,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/9cfd7163cfe0fcae4e46bd3c9be334dc43a7c0a6fb620bfcd83577c8fb3a22d4.png"
+      "card_url": "/static/debunks/9cfd7163cfe0fcae4e46bd3c9be334dc43a7c0a6fb620bfcd83577c8fb3a22d4.png",
+      "penalized_credit": 0.5
     },
     {
       "num": 20,
@@ -308,11 +374,12 @@
         "UNVERIFIED"
       ],
       "truth_score": 50.0,
-      "live_ms": 5050.248861312866,
-      "cache_ms": 3.7119388580322266,
+      "live_ms": 4760.746240615845,
+      "cache_ms": 3.663778305053711,
       "cached": true,
       "accurate": true,
-      "card_url": "/static/debunks/1732060ca5f056040cdcdb3ca31d43c0bc048a7ef8b1db8393c0b2fe0788a9b1.png"
+      "card_url": "/static/debunks/1732060ca5f056040cdcdb3ca31d43c0bc048a7ef8b1db8393c0b2fe0788a9b1.png",
+      "penalized_credit": 0.5
     }
   ]
 }

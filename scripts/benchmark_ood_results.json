@@ -1,0 +1,303 @@
+{
+  "timestamp": "2026-12-06T06:56:50Z",
+  "total": 15,
+  "passed": 15,
+  "accuracy_pct": 100.0,
+  "abstention_penalty": 0.5,
+  "penalized_score": 13.5,
+  "penalized_utility_pct": 90.0,
+  "decisive_passed": 12,
+  "decisive_coverage_pct": 80.0,
+  "avg_live_ms": 5145.576254526774,
+  "avg_cache_ms": 3.51106325785319,
+  "per_category": {
+    "TRUE": {
+      "count": 3,
+      "raw_passed": 3,
+      "penalized_score": 3.0,
+      "mean_truth_score": 100.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "FAKE": {
+      "count": 3,
+      "raw_passed": 3,
+      "penalized_score": 3.0,
+      "mean_truth_score": 0.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "MISLEADING": {
+      "count": 3,
+      "raw_passed": 3,
+      "penalized_score": 3.0,
+      "mean_truth_score": 6.666666666666667,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "SATIRE": {
+      "count": 3,
+      "raw_passed": 3,
+      "penalized_score": 3.0,
+      "mean_truth_score": 10.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 100.0
+    },
+    "UNVERIFIED": {
+      "count": 3,
+      "raw_passed": 3,
+      "penalized_score": 1.5,
+      "mean_truth_score": 50.0,
+      "raw_pct": 100.0,
+      "penalized_pct": 50.0
+    }
+  },
+  "results": [
+    {
+      "num": 1,
+      "category": "TRUE",
+      "claim": "The Indian cricket team won the ICC Men's T20 World Cup in June 2024 defeating South Africa.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 4910.362005233765,
+      "cache_ms": 3.6520957946777344,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/340cfa853d30b66ed3f1459f00688f90aac29fbec56eb69e76cd636498a4db4e.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 2,
+      "category": "TRUE",
+      "claim": "India hosted the 18th G20 Heads of State and Government Summit in New Delhi in September 2023.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 5760.005950927734,
+      "cache_ms": 3.4596920013427734,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/29798782efdc5032a2cfc50a4ae32e21e3828baf55988dbf502c6afc17e6ebdc.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 3,
+      "category": "TRUE",
+      "claim": "India's Unified Payments Interface (UPI) was officially launched at the Eiffel Tower in Paris in February 2024.",
+      "verdict": "TRUE",
+      "expected": [
+        "TRUE"
+      ],
+      "truth_score": 100.0,
+      "live_ms": 4446.239233016968,
+      "cache_ms": 3.9620399475097656,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/0263a2edea436803a78eced6747dfd7d48bc238ac2f7ef010cd06495a6bc03e8.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 4,
+      "category": "FAKE",
+      "claim": "Apple announced that iOS 18 allows charging iPhones wirelessly inside a kitchen microwave in 45 seconds.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 5095.5328941345215,
+      "cache_ms": 3.8607120513916016,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7d2a5db9e35d5f32048862b74109d74093a5273016fc4322ab25ec17c8e13762.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 5,
+      "category": "FAKE",
+      "claim": "WhatsApp will start charging users 5 dollars per month tomorrow unless they forward this alert to 10 contacts.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 5475.411176681519,
+      "cache_ms": 4.280567169189453,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/43b9c8784b609cccce07f302490d7f6b42623743615b34cd7824a3cd325f51fb.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 6,
+      "category": "FAKE",
+      "claim": "WHO guidelines confirm drinking diluted household bleach safely prevents seasonal influenza infections.",
+      "verdict": "FAKE",
+      "expected": [
+        "FAKE",
+        "MISLEADING"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 5435.616016387939,
+      "cache_ms": 3.0205249786376953,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/d9d5a5c21b8c06780cb8cf08506102a15ebfe55a36a3761c11ad2413c3b3ad2f.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 7,
+      "category": "MISLEADING",
+      "claim": "ISRO Chandrayaan-3 rover detected sulfur on the Moon, proving ancient extraterrestrial miners visited the south pole.",
+      "verdict": "FAKE",
+      "expected": [
+        "MISLEADING",
+        "FAKE"
+      ],
+      "truth_score": 15.0,
+      "live_ms": 5153.524398803711,
+      "cache_ms": 3.7882328033447266,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7febeae1a9b002ab371252641e510a485820cbf5aa9cabd3477a7654724a3fb3.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 8,
+      "category": "MISLEADING",
+      "claim": "Dramatic 2011 Japan earthquake video resurfaces claiming buildings collapsed in Delhi NCR this morning.",
+      "verdict": "FAKE",
+      "expected": [
+        "MISLEADING",
+        "FAKE"
+      ],
+      "truth_score": 0.0,
+      "live_ms": 4922.853469848633,
+      "cache_ms": 2.813577651977539,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/739681ab8801aa35143cc794dee20f47b16e409179c676c53b926d34b4d71ccf.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 9,
+      "category": "MISLEADING",
+      "claim": "Harvard study proves eating five raw garlic cloves daily replaces all insulin therapy for diabetes within a week.",
+      "verdict": "FAKE",
+      "expected": [
+        "MISLEADING",
+        "FAKE"
+      ],
+      "truth_score": 5.0,
+      "live_ms": 4821.773290634155,
+      "cache_ms": 3.0982494354248047,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/7febb517efffe7a04d35e0fe26a0f6813fb350a3fafad7b7be351648054442c7.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 10,
+      "category": "SATIRE",
+      "claim": "Local software engineer completes exhausting four-hour morning productivity routine at noon before opening a single work email.",
+      "verdict": "SATIRE",
+      "expected": [
+        "SATIRE"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 6298.5169887542725,
+      "cache_ms": 2.992868423461914,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/b2e22f5e9313898a92590e0f85199f3b76617d3c47d611a7aaaa63dd6e1b4d5d.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 11,
+      "category": "SATIRE",
+      "claim": "Startup launches revolutionary blockchain and generative AI powered smart toaster that reliably burns bread on both sides.",
+      "verdict": "SATIRE",
+      "expected": [
+        "SATIRE"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 5557.425498962402,
+      "cache_ms": 3.2346248626708984,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/ea0b5affe885e282dfceb12a84cbadd92cd3bd40962e6aa69959b4aef321ff78.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 12,
+      "category": "SATIRE",
+      "claim": "New campus study confirms 95 percent of college students unlock superhuman typing speeds exclusively three hours before thesis deadline.",
+      "verdict": "SATIRE",
+      "expected": [
+        "SATIRE"
+      ],
+      "truth_score": 10.0,
+      "live_ms": 3466.6247367858887,
+      "cache_ms": 2.666950225830078,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/dc88d45f38ef18e84e59225fbfc7aa14672f5fe826054c522e4c9ca86240565c.png",
+      "penalized_credit": 1.0
+    },
+    {
+      "num": 13,
+      "category": "UNVERIFIED",
+      "claim": "Resident Welfare Committee in Block C Indiranagar prohibited green scooters from basement gate 2 starting yesterday evening.",
+      "verdict": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 50.0,
+      "live_ms": 5491.076707839966,
+      "cache_ms": 4.478216171264648,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/bea7a90f08fca295346f074d63ae0ae0c625edda8631d582bb56546c1229b374.png",
+      "penalized_credit": 0.5
+    },
+    {
+      "num": 14,
+      "category": "UNVERIFIED",
+      "claim": "A stray tabby cat wearing a yellow ribbon sat beside ticket counter 3 at Dadar railway station this morning.",
+      "verdict": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 50.0,
+      "live_ms": 5060.590744018555,
+      "cache_ms": 3.7755966186523438,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/6f38dd6a2bc676844f91a66ea7b39a0e554da4be9b0b2a20b965975de09ff34e.png",
+      "penalized_credit": 0.5
+    },
+    {
+      "num": 15,
+      "category": "UNVERIFIED",
+      "claim": "A corner tea vendor near Civil Lines Jaipur offered free samosas to everyone wearing blue shirts last Thursday afternoon.",
+      "verdict": "UNVERIFIED",
+      "expected": [
+        "UNVERIFIED"
+      ],
+      "truth_score": 50.0,
+      "live_ms": 5288.090705871582,
+      "cache_ms": 3.582000732421875,
+      "cached": true,
+      "accurate": true,
+      "card_url": "/static/debunks/4433d01a6e73fbf75b65fa2a3a9394cf9f0dc5425161114c695087046f3e9ab0.png",
+      "penalized_credit": 0.5
+    }
+  ]
+}
