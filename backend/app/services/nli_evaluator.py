@@ -1,6 +1,8 @@
 import json
 import logging
-from typing import Dict, Any, List
+import re
+import time
+from typing import Dict, Any, List, Optional
 import httpx
 from app.core.config import settings
 from app.models.verification import ClaimVerdict
@@ -8,40 +10,116 @@ from app.models.verification import ClaimVerdict
 logger = logging.getLogger("verinews.nli_evaluator")
 
 
+def _extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
+    """Safely extracts a JSON object even when surrounded by markdown fences or prose."""
+    text = (raw_text or "").strip()
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    if match:
+        try:
+            return json.loads(match.group(0))
+        except Exception:
+            return None
+    return None
+
+
 class NLIEvaluator:
     GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
-    NLI_PROMPT = """You are the Chief Fact-Checking Veracity Judge for VeriNews.
-Evaluate the following claim strictly against the provided ground-truth evidence.
+    # Cooldown cache to avoid repeatedly hitting rate-limited (429) or retired (404) models
+    _model_cooldowns: Dict[str, float] = {}
 
-CLAIM UNDER INVESTIGATION:
+    NLI_PROMPT = """You are the Chief Epistemic Fact-Checking Veracity Judge for VeriNews.
+Your task is to execute a rigorous, multi-step Natural Language Inference (NLI) investigation before issuing a 5-class veracity verdict.
+
+================== INPUT DOSSIER ==================
+ORIGINAL SUBMITTED TEXT:
+\"{original_claim}\"
+
+EXTRACTED CORE PROPOSITION:
 \"{claim}\"
 
-RETRIEVED EVIDENCE FROM ACCREDITED REPORTERS & FACT-CHECKERS:
+ATTRIBUTED SOURCE IN CLAIM: {attributed_source}
+PRELIMINARY DISCOURSE SIGNAL: {claim_style}
+EXPLICIT SATIRE URL DOMAIN DETECTED: {is_satire}
+
+RETRIEVED WEB EVIDENCE & FACT-CHECK PASSAGES:
 {evidence_block}
 
-TAVILY AI RESEARCH BRIEF:
+AI WEB RESEARCH SYNTHESIS:
 \"{tavily_answer}\"
+===================================================
 
-KNOWN SATIRE CONTEXT: {is_satire}
+MANDATORY 4-STEP CLASSIFICATION PROTOCOL:
+Complete each step carefully before selecting your final verdict:
 
-CLASSIFICATION RULES:
-1. "TRUE": Directly corroborated by accredited fact-checkers, official records, or major news wires. (truth_score: 80.0 to 100.0)
-2. "MISLEADING": Based on a real event but distorted, exaggerated, misattributed, miscaptioned, or stripped of critical context. (truth_score: 30.0 to 79.0)
-3. "FAKE": Outright fabrication, invented quote, debunked viral hoax, or manipulated narrative. (truth_score: 0.0 to 29.0)
-4. "SATIRE": Originates from a parody/satirical humor publisher (e.g. The Onion, The Fauxy) or comedic fiction. (truth_score: 0.0 to 20.0)
-5. "UNVERIFIED": The claim is too new, emergent, or completely uncorroborated by any credible news organization or official body. If there is simply no verifiable evidence either way, you MUST select UNVERIFIED rather than guessing. (truth_score: 50.0)
+STEP 1 — SOURCE, FRAMING & SATIRE INTENT DISCRIMINATION:
+- Check BOTH the Original Submitted Text and the Retrieved Evidence:
+  (a) Does the text cite or reference a known satirical/parody outlet (e.g., The Onion, The Fauxy, Babylon Bee, Faking News, ClickHole, Reductress, Duffel Blog, Beaverton, Borowitz Report), OR do evidence articles describe the cited outlet as satire/parody?
+  (b) Even WITHOUT an explicit domain URL, look at linguistic intent and trope structure: Is the text written as humorous, tongue-in-cheek exaggeration or comedic parody of everyday life (e.g., absurd workplace habits, student procrastination, comical world records, humorous AI/animal tropes) meant for laughter rather than deceiving readers into health harm, financial scams, panic, or political propaganda?
+- SATIRE vs. FAKE BOUNDARY RULE:
+  * Classify as "SATIRE" (truth_score: 0.0 to 20.0) whenever editorial satire attribution OR unmistakable parodic/comedic intent is present—do NOT misclassify satirical jokes as "FAKE" or "UNVERIFIED" merely because real-world scientific/news databases contain no record of the joke!
+  * Reserve "FAKE" / "MISLEADING" for claims with deceptive, fraudulent, panic-inducing, medical-myth, or factual-disinformation framing rather than comedic parody.
 
-OUTPUT STRICTLY AS VALID JSON (no markdown formatting, just JSON):
+STEP 2 — ENTITY, GEOGRAPHY & TEMPORAL SCOPE ALIGNMENT:
+- Verify whether the retrieved web passages actually refer to the EXACT same named entities, organization, city/region, and event timeline stated in the claim.
+- CRITICAL ANTI-HALLUCINATION RULE: Search engines frequently return coincidental keyword matches (e.g., an arts bench project in another country, a forum username matching a pet's name, antique listings on eBay, random YouTube shorts, or generic guides). Unrelated coincidental matches carry ZERO evidentiary weight—neither supporting nor refuting the claim!
+
+STEP 3 — SOURCE AUTHORITY & EVIDENTIARY STANCE ASSESSMENT:
+- Evaluate evidence credibility hierarchically: Fact-checking registries (Snopes, PolitiFact, AFP Fact Check, AltNews, Factly, THIP, PIB FactCheck), established wire services, peer-reviewed science, and government advisories outweigh random wellness blogs or user forums.
+- Specifically for medical/miracle cures (e.g., kitchen remedies claiming rapid cures for terminal diseases without clinical therapy) or malware/financial scams: if fact-checkers, medical articles ("myth vs reality"), or official science refute the core causal mechanism, classify as "FAKE" or "MISLEADING"—NEVER classify a debunked miracle cure or known phishing/malware scam as "UNVERIFIED" merely because one fringe holistic blog exists in search results!
+
+STEP 4 — STRICT 5-CLASS DECISION BOUNDARY SELECTION:
+1. "TRUE" (truth_score: 80.0 to 100.0): Core factual proposition and key dates/entities are directly corroborated by credible reporting or official/historical records.
+2. "MISLEADING" (truth_score: 30.0 to 79.0): Grounded in a real event, footage, policy, or partial premise, but distorted via wrong timing/location (e.g., old footage labeled as yesterday's event), false sweeping generalization, or missing critical context. Do NOT mark unrecorded local neighborhood anecdotes as MISLEADING solely because an unrelated event with similar keywords exists elsewhere.
+3. "FAKE" (truth_score: 0.0 to 29.0): Outright fabricated hoax, false disaster/apocalypse alert, phishing/free-recharge scam, malware lure, or scientifically impossible myth refuted by authoritative fact-checks or scientific consensus with non-comedic intent.
+4. "SATIRE" (truth_score: 0.0 to 20.0): Originates from a parody/satirical publisher (even if attributed in prose without a URL) OR exhibits clear comedic/parodic humor rather than malicious disinformation.
+5. "UNVERIFIED" (truth_score: 50.0): Use ONLY when BOTH hold: (i) the claim reads like an ordinary plausible local incident, private rumor, or unconfirmed breaking assertion (NOT satire, NOT a scam/malware lure, and NOT a debunked medical/scientific myth), AND (ii) retrieved evidence provides NO directly entity-and-scope-matched confirmation or refutation.
+
+OUTPUT STRICTLY AS VALID JSON (no markdown fences, no trailing text):
 {{
+  "reasoning_steps": {{
+    "source_and_satire_check": "Brief analysis of outlet attribution, satire signals, and comedic vs. deceptive framing.",
+    "entity_and_scope_match": "Whether retrieved sources truly match the specific entities, place, and event or are merely coincidental keyword hits.",
+    "authoritative_stance": "Summary of what fact-checkers, official sources, or medical/scientific consensus state."
+  }},
   "verdict": "TRUE | MISLEADING | SATIRE | FAKE | UNVERIFIED",
-  "truth_score": 75.0,
+  "truth_score": 50.0,
   "explanation_bullets": [
-    "First factual finding explaining the verdict.",
-    "Second finding citing what credible sources or authorities stated.",
-    "Third concluding point clarifying context or alerting readers."
+    "First clear finding stating the conclusion and key factual or contextual evidence.",
+    "Second finding citing specific credible sources, fact-checks, satire context, or lack of scope match.",
+    "Third actionable takeaway clarifying context or advising reader caution."
   ]
 }}"""
+
+    @classmethod
+    def _get_ordered_models(cls) -> List[str]:
+        now = time.time()
+        candidates = [
+            settings.GEMINI_MODEL,
+            "gemini-3.6-flash",
+            "gemini-3.5-flash",
+            "gemini-3-flash-preview",
+            "gemini-flash-latest",
+            "gemini-flash-lite-latest",
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+        ]
+        ordered: List[str] = []
+        seen = set()
+        for m in candidates:
+            if m and m not in seen:
+                seen.add(m)
+                if cls._model_cooldowns.get(m, 0.0) <= now:
+                    ordered.append(m)
+        if not ordered:
+            ordered = ["gemini-3.6-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
+        return ordered
 
     @classmethod
     async def evaluate(
@@ -50,42 +128,44 @@ OUTPUT STRICTLY AS VALID JSON (no markdown formatting, just JSON):
         evidence: List[Dict[str, str]],
         tavily_answer: str = "",
         is_satire: bool = False,
+        original_claim: Optional[str] = None,
+        attributed_source: Optional[str] = None,
+        claim_style: str = "news_or_fact",
     ) -> Dict[str, Any]:
         """
-        Runs Natural Language Inference comparing claim with evidence.
-        Uses multi-model fallback to survive single-model free-tier rate limits.
+        Runs structured 4-step Chain-of-Thought Natural Language Inference comparing the
+        original & decomposed claim against retrieved evidence and source context.
         """
-        # Format evidence block
+        orig = (original_claim or claim).strip()
         evidence_lines = []
         for i, ev in enumerate(evidence, 1):
             evidence_lines.append(
-                f"[{i}] {ev.get('title')} ({ev.get('publisher')})\n"
+                f"[{i}] Title: {ev.get('title')} | Publisher: {ev.get('publisher')} | URL: {ev.get('url')}\n"
                 f"    Excerpt: {ev.get('content')}"
             )
         evidence_block = (
             "\n".join(evidence_lines)
             if evidence_lines
-            else "NO SUBSTANTIAL EVIDENCE FOUND IN WIRE SEARCHES."
+            else "NO SUBSTANTIAL EVIDENCE FOUND IN WEB SEARCHES."
         )
 
-        # If no evidence was retrieved at all and not satire, default to UNVERIFIED
-        if not evidence and not tavily_answer and not is_satire:
+        # If completely barren search AND not attributed/satirical, check via LLM only if satire cues exist; else abstain safely
+        if not evidence and not tavily_answer and not is_satire and not attributed_source and claim_style != "satirical_or_parody":
             return cls._unverified_fallback(claim)
 
         prompt = cls.NLI_PROMPT.format(
+            original_claim=orig,
             claim=claim,
+            attributed_source=attributed_source or "None explicitly attributed",
+            claim_style=claim_style or "news_or_fact",
+            is_satire="YES" if is_satire else "NO (inspect prose & evidence carefully)",
             evidence_block=evidence_block,
             tavily_answer=tavily_answer or "None",
-            is_satire="YES" if is_satire else "NO",
         )
 
-        models_to_try = [
-            settings.GEMINI_MODEL,
-            "gemini-flash-lite-latest",
-            "gemini-3.5-flash-lite",
-        ]
+        models_to_try = cls._get_ordered_models()
 
-        async with httpx.AsyncClient(timeout=8.0) as client:
+        async with httpx.AsyncClient(timeout=10.0) as client:
             for model_name in models_to_try:
                 url = f"{cls.GEMINI_API_URL.format(model=model_name)}?key={settings.GEMINI_API_KEY}"
                 payload = {
@@ -104,37 +184,77 @@ OUTPUT STRICTLY AS VALID JSON (no markdown formatting, just JSON):
                             parts = candidates[0].get("content", {}).get("parts", [])
                             if parts:
                                 raw_json = parts[0].get("text", "").strip()
-                                parsed = json.loads(raw_json)
-                                verdict_str = parsed.get("verdict", "").upper().strip()
+                                parsed = _extract_json_object(raw_json)
+                                if parsed and "verdict" in parsed:
+                                    verdict_str = str(parsed.get("verdict", "")).upper().strip()
+                                    valid_verdicts = {v.value for v in ClaimVerdict}
+                                    if verdict_str not in valid_verdicts:
+                                        verdict_str = ClaimVerdict.UNVERIFIED.value
 
-                                valid_verdicts = {v.value for v in ClaimVerdict}
-                                if verdict_str not in valid_verdicts:
-                                    verdict_str = ClaimVerdict.UNVERIFIED.value
+                                    # Respect hard URL satire domain match if model somehow overlooked
+                                    if is_satire and verdict_str not in {ClaimVerdict.SATIRE.value}:
+                                        verdict_str = ClaimVerdict.SATIRE.value
 
-                                truth_score = float(parsed.get("truth_score", 50.0))
-                                truth_score = max(0.0, min(100.0, truth_score))
+                                    try:
+                                        truth_score = float(parsed.get("truth_score", 50.0))
+                                    except (TypeError, ValueError):
+                                        truth_score = 50.0
+                                    truth_score = cls._align_truth_score(verdict_str, truth_score)
 
-                                bullets = parsed.get("explanation_bullets", [])
-                                if len(bullets) < 3:
-                                    bullets.extend(
-                                        ["Verification details cross-referenced across wires."]
-                                        * (3 - len(bullets))
-                                    )
+                                    bullets = [
+                                        str(b).strip()
+                                        for b in (parsed.get("explanation_bullets") or [])
+                                        if str(b).strip()
+                                    ]
+                                    if len(bullets) < 3:
+                                        bullets.extend(
+                                            ["Verification details cross-referenced against web evidence."]
+                                            * (3 - len(bullets))
+                                        )
 
-                                return {
-                                    "verdict": ClaimVerdict(verdict_str),
-                                    "truth_score": truth_score,
-                                    "explanation_bullets": bullets[:3],
-                                }
+                                    return {
+                                        "verdict": ClaimVerdict(verdict_str),
+                                        "truth_score": truth_score,
+                                        "explanation_bullets": bullets[:3],
+                                    }
                     elif response.status_code == 429:
-                        logger.warning(f"Model {model_name} hit 429 quota. Trying next fallback model...")
+                        logger.warning(f"NLIEvaluator {model_name} hit 429 quota. Cooling down & trying fallback...")
+                        cls._model_cooldowns[model_name] = time.time() + 180.0
                         continue
+                    elif response.status_code == 404:
+                        cls._model_cooldowns[model_name] = time.time() + 86400.0
+                        continue
+                    else:
+                        logger.warning(f"NLIEvaluator {model_name} HTTP {response.status_code}: {response.text[:160]}")
+                except httpx.TimeoutException as e:
+                    logger.warning(f"NLIEvaluator timeout on {model_name}: {type(e).__name__}. Cooling down & trying fallback...")
+                    cls._model_cooldowns[model_name] = time.time() + 180.0
+                    continue
                 except Exception as e:
-                    logger.warning(f"Error querying model {model_name}: {e}. Trying fallback...")
+                    logger.warning(f"Error querying NLIEvaluator {model_name}: {type(e).__name__}: {e}. Trying fallback...")
                     continue
 
-        # If LLM models are all exhausted, use Tavily synthesis as smart heuristic
-        return cls._tavily_heuristic_evaluation(claim, tavily_answer, evidence, is_satire)
+        return cls._tavily_heuristic_evaluation(
+            claim=claim,
+            tavily_answer=tavily_answer,
+            evidence=evidence,
+            is_satire=is_satire,
+            original_claim=orig,
+        )
+
+    @classmethod
+    def _align_truth_score(cls, verdict: str, raw_score: float) -> float:
+        """Ensures continuous truth_score strictly respects verdict bracket bounds."""
+        score = max(0.0, min(100.0, float(raw_score)))
+        bounds = {
+            ClaimVerdict.TRUE.value: (80.0, 100.0),
+            ClaimVerdict.MISLEADING.value: (30.0, 79.0),
+            ClaimVerdict.FAKE.value: (0.0, 29.0),
+            ClaimVerdict.SATIRE.value: (0.0, 20.0),
+            ClaimVerdict.UNVERIFIED.value: (45.0, 55.0),
+        }
+        low, high = bounds.get(verdict, (0.0, 100.0))
+        return max(low, min(high, score))
 
     @classmethod
     def _tavily_heuristic_evaluation(
@@ -143,37 +263,59 @@ OUTPUT STRICTLY AS VALID JSON (no markdown formatting, just JSON):
         tavily_answer: str,
         evidence: List[Dict[str, str]],
         is_satire: bool,
+        original_claim: str = "",
     ) -> Dict[str, Any]:
-        """Heuristic evaluation when LLM quota is exhausted but Tavily answer is available."""
-        if is_satire:
+        """Heuristic evaluation when all LLM models are unavailable or rate-limited."""
+        combined_evidence = (
+            f"{tavily_answer} "
+            + " ".join(f"{e.get('title', '')} {e.get('content', '')}" for e in evidence)
+        ).lower()
+        combined_all = f"{original_claim} {combined_evidence}".lower()
+
+        if is_satire or any(w in combined_evidence for w in ["satire", "satirical", "parody website", "parody news"]):
             return {
                 "verdict": ClaimVerdict.SATIRE,
                 "truth_score": 10.0,
                 "explanation_bullets": [
-                    "The claim originates from a known satirical or parody publication.",
-                    "The content was intended for comedic entertainment rather than factual news.",
-                    "Official sources have not reported or verified this narrative.",
+                    "Evidence and attribution indicate comedic satire or parody origin rather than factual journalism.",
+                    "Satirical publications craft fictionalized scenarios for humor and social commentary.",
+                    "Readers should treat this narrative as comedic entertainment rather than real news.",
                 ],
             }
 
-        combined_text = f"{tavily_answer} " + " ".join([e.get("content", "") for e in evidence]).lower()
-
-        if any(w in combined_text for w in ["false", "hoax", "fake alert", "debunk", "misleading", "fabricated", "not true"]):
+        debunk_terms = [
+            "false",
+            "hoax",
+            "fake alert",
+            "debunk",
+            "misleading",
+            "fabricated",
+            "not true",
+            "myth",
+            "no scientific evidence",
+            "no evidence",
+            "does not cure",
+            "cannot cure",
+            "malware",
+            "scam",
+            "fact check",
+        ]
+        if any(w in combined_evidence for w in debunk_terms):
             return {
                 "verdict": ClaimVerdict.FAKE,
                 "truth_score": 15.0,
                 "explanation_bullets": [
-                    tavily_answer[:120] if tavily_answer else "Multiple fact-checkers confirm this claim is false.",
-                    "Accredited fact-check databases classify this narrative as an unsubstantiated viral hoax.",
-                    "Readers are advised to verify breaking claims before sharing on social platforms.",
+                    tavily_answer[:140] if tavily_answer else "Fact-checkers and credible reporting refute or flag this claim as misinformation.",
+                    "Evidence sources identify this assertion as an unsubstantiated myth, scam, or debunked viral hoax.",
+                    "Readers should rely on official advisories and peer-reviewed consensus before sharing.",
                 ],
             }
-        elif any(w in combined_text for w in ["confirmed", "official", "announced", "verified", "historic", "launched"]):
+        elif any(w in combined_all for w in ["confirmed", "official", "announced", "verified", "historic", "launched"]):
             return {
                 "verdict": ClaimVerdict.TRUE,
                 "truth_score": 90.0,
                 "explanation_bullets": [
-                    tavily_answer[:120] if tavily_answer else "Credible news wires corroborate the reported facts.",
+                    tavily_answer[:140] if tavily_answer else "Credible news wires corroborate the reported facts.",
                     "Official statements and public releases confirm the event occurred as stated.",
                     "Major media outlets independently verified the key details.",
                 ],
