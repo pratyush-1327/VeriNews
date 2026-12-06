@@ -2,7 +2,8 @@ import hashlib
 import json
 import logging
 import uuid
-from typing import List
+from pathlib import Path
+from typing import Any, Dict, List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -114,26 +115,32 @@ async def verify_claim(
     # 3. Live RAG Pipeline Execution
     logger.info(f"Initiating RAG verification for claim hash: {claim_hash[:12]}...")
 
-    # Step A: Atomic Claim Decomposition
+    # Step A: Atomic Claim Decomposition (preserving source attribution & style)
     extracted = await ClaimExtractor.extract_claim(claim_input)
     core_claim = extracted.get("core_claim", claim_input[:150])
+    attributed_source = extracted.get("attributed_source")
+    claim_style = extracted.get("claim_style", "news_or_fact")
     queries = extracted.get("search_queries", [f"{claim_input[:80]} fact check"])
 
-    # Step B: Tri-Source Evidence Retrieval (Tavily + DDGS + Satire check)
+    # Step B: Multi-Query Evidence Retrieval (Tavily + DDGS + Satire check)
     retrieved = await EvidenceRetriever.retrieve_evidence(
         queries=queries,
         submitted_url=request.url,
+        attributed_source=attributed_source,
     )
     evidence_list = retrieved.get("evidence", [])
     tavily_answer = retrieved.get("tavily_answer", "")
     is_satire = retrieved.get("is_satire", False)
 
-    # Step C: Natural Language Inference (NLI) & Truth Scoring
+    # Step C: Structured 4-Step Epistemic NLI & Truth Scoring
     evaluated = await NLIEvaluator.evaluate(
         claim=core_claim,
         evidence=evidence_list,
         tavily_answer=tavily_answer,
         is_satire=is_satire,
+        original_claim=claim_input,
+        attributed_source=attributed_source,
+        claim_style=claim_style,
     )
     verdict = evaluated["verdict"]
     truth_score = evaluated["truth_score"]
@@ -229,3 +236,52 @@ async def get_recent_verifications(
         )
         for d in dossiers
     ]
+
+
+DATASET_FILE_PATH = Path(__file__).resolve().parents[4] / "data" / "fever_dataset_50.json"
+
+
+@router.get("/dataset", summary="List the 50 public dataset claims and their DB verification status")
+async def get_stored_dataset(
+    db: AsyncSession = Depends(get_db),
+) -> Dict[str, Any]:
+    """Return the stored 50-claim FEVER evaluation sample alongside live PostgreSQL dossier status."""
+    if not DATASET_FILE_PATH.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Stored dataset file not found in backend/data/fever_dataset_50.json",
+        )
+
+    dataset_payload = json.loads(DATASET_FILE_PATH.read_text(encoding="utf-8"))
+    claims = dataset_payload.get("claims", [])
+    hashes = {compute_claim_hash(c["claim"]): c for c in claims}
+
+    stmt = select(VerificationDossier).where(
+        VerificationDossier.claim_hash.in_(list(hashes.keys()))
+    )
+    res = await db.execute(stmt)
+    dossier_by_hash = {d.claim_hash: d for d in res.scalars().all()}
+
+    items = []
+    stored_count = 0
+    for item in claims:
+        h = compute_claim_hash(item["claim"])
+        dossier = dossier_by_hash.get(h)
+        if dossier:
+            stored_count += 1
+        items.append({
+            **item,
+            "claim_hash": h,
+            "stored_in_db": dossier is not None,
+            "verdict": dossier.verdict if dossier else None,
+            "truth_score": dossier.truth_score if dossier else None,
+            "debunk_card_url": dossier.debunk_card_url if dossier else None,
+        })
+
+    return {
+        "dataset": dataset_payload.get("dataset"),
+        "citation": dataset_payload.get("citation"),
+        "total_claims": len(items),
+        "stored_in_db": stored_count,
+        "claims": items,
+    }
